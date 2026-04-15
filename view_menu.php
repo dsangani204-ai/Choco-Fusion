@@ -1,0 +1,155 @@
+<?php
+session_start();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LevelUpFood - Delicious Food Anytime</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">Choco Fusion</div>
+
+    <nav>
+        <a href="admin_dashboard.php">Admin Dashboard</a>
+        <a href="manage_menu.php">Manage Menu</a>
+        <a href="manage_categories.php">Manage Categories</a>
+        <a href="manage_users.php">Manage Users</a>
+        <a href="view_messages.php">View Messages</a>
+        <a href="manage_orders.php">Manage Orders</a>
+    </nav>
+
+    <div class="profile">
+
+<?php
+$email = isset($_SESSION['email']) ? $_SESSION['email'] : "admin@gmail.com";
+$firstLetter = strtoupper(substr($email,0,1));
+?>
+
+    <!-- PROFILE -->
+    <div class="profile-wrapper">
+
+    <!-- CART -->
+    <a href="cart.php" class="cart-icon">🛒</a>
+
+    <!-- PROFILE -->
+    <div class="profile-box">
+
+        <div class="user-circle"><?php echo $firstLetter; ?></div>
+
+        <div class="user-email"><?php echo $email; ?></div>
+
+        <div class="arrow" onclick="toggleMenu(event)">▼</div>
+
+        <!-- DROPDOWN -->
+        <div class="dropdown-menu" id="menu">
+            <a href="admin_profile.php">Profile</a>
+            <a href="logout.php">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay">
+        <h1>Get Delicious Chocolate!</h1>
+        <p>Sweet & Healthy</p>
+        <a href="menu.php" class="hero-btn">VIEW MENU</a>
+    </div>
+</section>
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+       
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h2 class="logo">ChocoFusion</h2>
+             <p>
+               <img src="image\logo.jpg.jpg" alt="ChocoFusion Logo" class="flogo">
+            </p>
+        
+            <p>ChocoFusion shop, LLC</p>
+            <p> Asopalav Avenue, Nana Mava Main Rd, Satyam Park, Nana Mava, Rajkot, Gujarat 360005</p>
+            <p>Phone +91 98765 43210</p>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3>MY ACCOUNT</h3>
+            <ul>
+                <li><a href="#">Cart</a></li>
+                <li><a href="#">Checkout</a></li>
+                <li><a href="#">My Account</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>INFORMATIONS</h3>
+            <ul>
+                <li><a href="#">Customer Assistance</a></li>
+                <li><a href="#">Delivery Informations</a></li>
+                <li><a href="#">International Shipping</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>ABOUT US</h3>
+            <p>
+                We provide premium handcrafted chocolates made from the finest cocoa.
+                Experience luxury taste and sweet happiness in every bite.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Follow US</h3>
+            <ul>
+                <li><a href="#"><img src="image/facebook.jpg" alt="Facebook" class="social-icon">Facebook</a></li>
+                <li><a href="#"><img src="image/insta.jpg" alt="Instagram" class="social-icon">Instagram</a></li>
+        </div>
+    </div> <br><br>
+
+    <div class="footer-content">
+        <p class="email">orderchocolate@chocofusion.com</p>
+        <p class="address">360022 near RK University Rajkot, Gujarat.</p>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 ChocoFusion Webshop - All Rights Reserved
+    </div>
+
+</footer>
+
+<script>
+function toggleMenu(event){
+    event.stopPropagation(); // important
+
+    var menu = document.getElementById("menu");
+
+    if(menu.style.display === "block"){
+        menu.style.display = "none";
+    } else {
+        menu.style.display = "block";
+    }
+}
+
+/* outside click close */
+window.onclick = function(){
+    document.getElementById("menu").style.display = "none";
+}
+</script>
+
+
+</body>
+</html>
